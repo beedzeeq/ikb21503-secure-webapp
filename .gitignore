@@ -1,0 +1,17 @@
+# Python / venv
+.venv/
+__pycache__/
+*.pyc
+
+# Django local artifacts
+db.sqlite3
+*.log
+logs/
+
+# Secrets
+.env
+
+# OS/editor
+.vscode/
+.DS_Store
+Thumbs.db

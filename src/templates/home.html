@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+  <h1>Secure Task Management</h1>
+  <p>This app demonstrates OWASP/ASVS-aligned secure development practices for IKB21503.</p>
+  <div class="card">
+    <ul>
+      <li>Auth: registration + login</li>
+      <li>RBAC: Admin vs Normal user</li>
+      <li>Secure CRUD: Tasks (anti-IDOR)</li>
+      <li>Profile page</li>
+      <li>Admin-only audit logs (login attempts + key actions)</li>
+    </ul>
+  </div>
+  {% if user.is_authenticated %}
+    <p><a href="{% url 'tasks:list' %}">Go to Tasks</a></p>
+  {% else %}
+    <p><a href="{% url 'login' %}">Login</a> or <a href="{% url 'accounts:register' %}">Register</a></p>
+  {% endif %}
+{% endblock %}

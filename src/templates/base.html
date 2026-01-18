@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Secure Web App{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'app.css' %}" />
+</head>
+<body>
+<header>
+  <a href="{% url 'home' %}">Home</a>
+  {% if user.is_authenticated %}
+    <a href="{% url 'tasks:list' %}">Tasks</a>
+    <a href="{% url 'accounts:profile' %}">Profile</a>
+	    {% if is_admin %}
+      <a href="{% url 'audit:list' %}">Audit Logs</a>
+    {% endif %}
+    <a href="{% url 'logout' %}">Logout</a>
+  {% else %}
+    <a href="{% url 'login' %}">Login</a>
+    <a href="{% url 'accounts:register' %}">Register</a>
+  {% endif %}
+</header>
+<main>
+  {% for message in messages %}
+    <div class="msg {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</div>
+  {% endfor %}
+
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

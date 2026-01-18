@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+  <h1>Login</h1>
+  <div class="card">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="form-row">
+        <label>Username<br>{{ form.username }}</label>
+        <div style="color:#b91c1c">{{ form.username.errors }}</div>
+      </div>
+      <div class="form-row">
+        <label>Password<br>{{ form.password }}</label>
+        <div style="color:#b91c1c">{{ form.password.errors }}</div>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+{% endblock %}

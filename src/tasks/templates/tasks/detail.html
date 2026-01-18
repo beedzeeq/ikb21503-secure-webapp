@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Task{% endblock %}
+{% block content %}
+  <h1>{{ task.title }}</h1>
+  <p><span class="badge">{{ task.status }}</span></p>
+  {% if is_admin %}
+    <p><strong>Owner:</strong> {{ task.owner.username }}</p>
+  {% endif %}
+  <div class="card">
+    <p>{{ task.description|linebreaksbr }}</p>
+  </div>
+  <p>
+    <a href="{% url 'tasks:update' task.id %}">Edit</a> |
+    <a href="{% url 'tasks:delete' task.id %}">Delete</a> |
+    <a href="{% url 'tasks:list' %}">Back</a>
+  </p>
+{% endblock %}

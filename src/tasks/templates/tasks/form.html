@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Task{% endblock %}
+{% block content %}
+  <h1>{% if mode == 'create' %}New Task{% else %}Edit Task{% endif %}</h1>
+  <div class="card">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="form-row">
+          <label>{{ field.label }}<br>{{ field }}</label>
+          <div style="color:#b91c1c">{{ field.errors }}</div>
+        </div>
+      {% endfor %}
+      <button type="submit">Save</button>
+      <a href="{% url 'tasks:list' %}">Cancel</a>
+    </form>
+  </div>
+{% endblock %}
